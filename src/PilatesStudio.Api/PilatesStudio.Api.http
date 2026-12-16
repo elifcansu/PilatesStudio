@@ -1,6 +1,22 @@
-@PilatesStudio.Api_HostAddress = http://localhost:5013
+# Portu "dotnet run" çıktısındaki adrese göre değiştirin
+@host = http://localhost:5013
 
-GET {{PilatesStudio.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+GET {{host}}/api/instructors?lessonTypeId=1
 
-###
+### Başarılı: pazartesi, Ayşe, Reformer
+POST {{host}}/api/lessons
+Content-Type: application/json
+
+{ "instructorId": 1, "lessonTypeId": 1, "date": "2026-12-21", "startHour": 9, "capacity": 4 }
+
+### Hata: cumartesi
+POST {{host}}/api/lessons
+Content-Type: application/json
+
+{ "instructorId": 1, "lessonTypeId": 1, "date": "2026-12-19", "startHour": 9, "capacity": 4 }
+
+### Hata: Mehmet Reformer veremez
+POST {{host}}/api/lessons
+Content-Type: application/json
+
+{ "instructorId": 2, "lessonTypeId": 1, "date": "2026-12-21", "startHour": 10, "capacity": 2 }
